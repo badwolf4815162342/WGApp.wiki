@@ -22,5 +22,5 @@ Der DetailView ist zum Bearbeiten der Busprofile und Strecken hinzufügen.
 * Können beliebig viele Strecken angefügt werden? Wie ist die Meldung wenn voll? Scrollbar?
 * Wie wählt man den User/ das Icon aus?
 * Bearbeiten Button drücken? Wo? Überhaupt?
--> Erstmal ja #11 , später vllt ohne ...
+-> Erstmal ja ([#15](https://github.com/badwolf4815162342/WGApp/issues/15)) , später vllt ohne ...
 * Speichern Button? Wo? Überhaupt? Wenn nicht, was muss vorhanden sein, damit das Busprofil in der DB angelegt wird? User darüber informieren?
