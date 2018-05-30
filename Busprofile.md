@@ -27,3 +27,20 @@ Der DetailView ist zum Bearbeiten der Busprofile und Strecken hinzufügen.
 
 ## Models:
 
+## Netzwer Requests:
+
+### Host:
+
+https://www.rmv.de/hapi/location.name
+
+### Standart-Params:
+
+format=json, acessId=?
+
+### Path: Station suchen
+
+location.name?input=frankfurt%20hauptbahnhof
+
+### Path: Strecke suchen
+
+### Path: Abfahrten einer Haltestelle suchen
