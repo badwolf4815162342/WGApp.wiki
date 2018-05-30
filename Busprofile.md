@@ -24,3 +24,6 @@ Der DetailView ist zum Bearbeiten der Busprofile und Strecken hinzufügen.
 * Bearbeiten Button drücken? Wo? Überhaupt?
 * * Erstmal ja ([#15](https://github.com/badwolf4815162342/WGApp/issues/15)) , später vllt ohne ...
 * Speichern Button? Wo? Überhaupt? Wenn nicht, was muss vorhanden sein, damit das Busprofil in der DB angelegt wird? User darüber informieren?
+
+## Models:
+
