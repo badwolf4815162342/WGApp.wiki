@@ -1,4 +1,4 @@
-* [[Home|internal-ref]]
+* [[Home|Home]]
 * Userprofile
 * Einkaufsliste
 * Busprofile
