@@ -1,6 +1,6 @@
 * [[Home|Home]]
-* Userprofile
-* Einkaufsliste
-* Busprofile
-* Geldmanagement
+* [[Userprofile|Userprofile]]
+* [[Einkaufsliste|Einkaufsliste]]
+* [[Busprofile|Busprofile]]
+* [[Geldmanagement|Geldmanagement]]
 * ...
