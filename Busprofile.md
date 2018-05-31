@@ -43,6 +43,21 @@ format=json, acessId=?
 
 /location.name?input=frankfurt%20hauptbahnhof
 
+```
+"stopLocationOrCoordLocation": [
+        {
+            "StopLocation": {
+                "id": "A=1@O=WI Loreleiring@X=8220662@Y=50077377@U=80@L=003025906@B=1@V=6.9,@p=1527598179@",
+                "extId": "003025906",
+                "name": "WI Loreleiring",
+                "lon": 8.220662,
+                "lat": 50.077377,
+                "weight": 184,
+                "products": 64
+            }
+        },
+```
+
 ### Path: Strecke suchen
 
 /trip?originId=003025274&destId=003025906
