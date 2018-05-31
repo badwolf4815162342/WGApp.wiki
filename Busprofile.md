@@ -1,5 +1,154 @@
 This page explains how 'Busprofile' works and how it should be displayed on the iPad.
 
+# Master/TableView
+
+Der Table View soll Busprofilelemente mit Titel und Usericon zeigen.
+
 [[/images/mockups/Busprofil.png|ALT TEXT]]
 
+## Fragen:
+
+* Wo soll der '+' Button sein, wenn die Tabelle gescrollt werden muss?
+* Wie oder soll überhaupt über den Masterview ein Busprofil gelöscht werden können?
+
+# DetailView
+
+Der DetailView ist zum Bearbeiten der Busprofile und Strecken hinzufügen.
+
 [[/images/mockups/Busprofil_New.png|ALT TEXT]]
+
+## Fragen:
+
+* Können beliebig viele Strecken angefügt werden? Wie ist die Meldung wenn voll? Scrollbar?
+* Wie wählt man den User/ das Icon aus?
+* Bearbeiten Button drücken? Wo? Überhaupt?
+* * Erstmal ja ([#15](https://github.com/badwolf4815162342/WGApp/issues/15)) , später vllt ohne ...
+* Speichern Button? Wo? Überhaupt? Wenn nicht, was muss vorhanden sein, damit das Busprofil in der DB angelegt wird? User darüber informieren?
+
+## Models:
+
+## Netzwerk Requests:
+
+Info: https://www.rmv.de/hapi/
+
+### Host:
+
+https://www.rmv.de/hapi/
+
+### Standart-Params:
+
+format=json, acessId=?
+
+### Path: Station suchen
+
+/location.name?input=frankfurt%20hauptbahnhof
+
+### Path: Strecke suchen
+
+/trip?originId=003025274&destId=003025906
+
+Result:
+Trip: has List with Items each has a "LegList": 
+`{
+            "LegList": {
+                "Leg": [
+                    {
+                        "Origin": {
+                            "name": "Wiesbaden Dreiweidenstrasse",
+                            "type": "ST",
+                            "id": "A=1@O=Wiesbaden Dreiweidenstrasse@X=8227440@Y=50078033@U=80@L=3025274@",
+                            "extId": "3025274",
+                            "lon": 8.22744,
+                            "lat": 50.078033,
+                            "routeIdx": 15,
+                            "prognosisType": "PROGNOSED",
+                            "time": "14:26:00",
+                            "date": "2018-05-30",
+                            "rtTime": "14:26:00",
+                            "rtDate": "2018-05-30",
+                            "rtBoarding": true
+                        },
+                        "Destination": {
+                            "name": "Wiesbaden Loreleiring",
+                            "type": "ST",
+                            "id": "A=1@O=Wiesbaden Loreleiring@X=8220662@Y=50077377@U=80@L=3025906@",
+                            "extId": "3025906",
+                            "lon": 8.220662,
+                            "lat": 50.077377,
+                            "routeIdx": 16,
+                            "prognosisType": "CALCULATED",
+                            "time": "14:28:00",
+                            "date": "2018-05-30",
+                            "rtTime": "14:28:00",
+                            "rtDate": "2018-05-30",
+                            "rtAlighting": true
+                        },
+                        "Notes": {
+                            "Note": [
+                                {
+                                    "value": "310",
+                                    "key": "FD",
+                                    "type": "I",
+                                    "routeIdxFrom": 15,
+                                    "routeIdxTo": 16
+                                }
+                            ]
+                        },
+                        "JourneyDetailRef": {
+                            "ref": "1|115856|0|80|30052018"
+                        },
+                        "Messages": {
+                            "Message": [
+                                {
+                                    "id": "2108741-0",
+                                    "act": true,
+                                    "head": "Wiesbaden-Dotzheim: Busse 18, 23, N12 - Umleitung und Haltestellen entfallen",
+                                    "lead": "Die Busse fahren eine Umleitung und es entfallen Haltestellen. Grund für die Änderungen ist die Freudenberger Kerb.",
+                                    "text": "Die Busse fahren eine Umleitung und es kommt zu Änderungen bei Haltestellen.<br />Bei der Linie 18 ist folgendes zu beachten:<br /><ul><li>Es entfallen die Haltestellen &quot;Nelkenweg&quot; und &quot;Kornblumenweg&quot; in Fahrtrichtung Schierstein. Als Ersatz dient die Haltestelle &quot;Veilchenweg&quot; in der Schönaustraße.</li><li>Zudem entfällt die Haltestelle &quot;Bert-Brecht-Straße&quot; in Fahrtrichtung Schierstein. Als Ersatz dienen die Haltestellen &quot;Eichendorff-Schule&quot; und &quot;Heinrich-Zille-Straße&quot;.</li></ul>Bei den Linien 23 und N12 ist folgendes zu beachten:<br /><ul><li>Es entfällt die Haltestelle &quot;Nelkenweg&quot;. Es ist eine Ersatzhaltestelle eingerichtet, im Veilchenweg gegenüber Haus Nummer 9.</li></ul>Grund für die Änderungen ist die Freudenberger Kerb.<br />",
+                                    "company": "RMVU",
+                                    "category": "0",
+                                    "priority": 100,
+                                    "products": 65535,
+                                    "sTime": "13:34:00",
+                                    "sDate": "2018-05-29",
+                                    "eTime": "15:00:00",
+                                    "eDate": "2018-06-05",
+                                    "altStart": "",
+                                    "altEnd": ""
+                                }
+                            ]
+                        },
+                        "JourneyStatus": "P",
+                        "Product": {
+                            "name": "Bus 18  ",
+                            "num": "2655",
+                            "line": "18",
+                            "catOut": "Bus     ",
+                            "catIn": "BB1",
+                            "catCode": "6",
+                            "catOutS": "BB1",
+                            "catOutL": "Niederflurbus",
+                            "operatorCode": "ESW",
+                            "operator": "ESWE Verkehrsgesellschaft mbH",
+                            "admin": "ESWELB"
+                        },
+                        "idx": "0",
+                        "name": "Bus 18  ",
+                        "number": "2655",
+                        "category": "BB1",
+                        "type": "JNY",
+                        "reachable": true,
+                        "direction": "Wiesbaden-Schierstein Hafen"
+                    }
+                ]
+            },
+
+....
+},`
+
+
+### Path: Abfahrten einer Haltestelle suchen
+
+/arrivalBoard?id=00302527
+
+!ID muss bei Strecke gespeichert werden!
