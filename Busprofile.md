@@ -35,6 +35,8 @@ Info: https://www.rmv.de/hapi/
 
 https://www.rmv.de/hapi/
 
+Alle Jsonabjekte sind in einem APIWrapper eingebettet -> { JSON }
+
 ### Standart-Params:
 
 format=json, acessId=?
