@@ -49,7 +49,7 @@ format=json, acessId=?
 
 Result:
 Trip: has List with Items each has a "LegList": 
-`{
+```{
             "LegList": {
                 "Leg": [
                     {
@@ -144,7 +144,8 @@ Trip: has List with Items each has a "LegList":
             },
 
 ....
-},`
+},
+```
 
 
 ### Path: Abfahrten einer Haltestelle suchen
