@@ -4,9 +4,9 @@ This page explains how 'Busprofile' works and how it should be displayed on the 
 
 ## Löschregeln:
 
-* einfach löschbar 
-* zugehörige BusRoute wird nur gelöscht, falls sie keinem BusSetting mehr gehört
-* zugehörige StopLocations werden nur gelöscht, wenn sie keinem gehören (Sicher ?, um neue Routen anzulegen werden, bevor eine Netzwerkanfrage gestellt wird vorhandene StopLocations angezeigt, dass sind natürlich dann nicht alle bisher genutzten, sondern nur die, die aktuell noch genutzt werden) 
+* `BusSetting`einfach löschbar  (DB internes Wort für Busprofil)
+* zugehörige `BusRoute` wird nur gelöscht, falls sie keinem `BusSetting` mehr gehört
+* zugehörige `StopLocations` werden nur gelöscht, wenn sie keinem gehören (Sicher ?, um neue Routen anzulegen werden, bevor eine Netzwerkanfrage gestellt wird vorhandene StopLocations angezeigt, dass sind natürlich dann nicht alle bisher genutzten, sondern nur die, die aktuell noch genutzt werden) 
 
 # Master/TableView
 
@@ -15,7 +15,7 @@ Der Table View soll Busprofilelemente mit Titel und Usericon zeigen.
 [[/images/mockups/Busprofil.png|ALT TEXT]]
 
 ## Logik:
-Hier können BusSettings (DB internes Wort für Busprofil) hinzugefügt und gelöscht werden. Es kann auch garkein BusProfil vorhanden sein. Wird eines gelöscht, werden **NICHT** automatisch alle BusRouten und StopLocations die diesem zugeordnet sind gelöscht (Siehe Löschregeln)
+Hier können `BusSettings` hinzugefügt und gelöscht werden. Es kann auch garkein BusProfil vorhanden sein. Wird eines gelöscht, werden **NICHT** automatisch alle `BusRouten` und `StopLocations` die diesem zugeordnet sind gelöscht (Siehe Löschregeln)
 
 ## Fragen:
 
@@ -38,7 +38,7 @@ Einzelne Strecken können in diesem View bearbeitet werden. Hier kann der User e
 ## Logik:
 
 A
-Die bekannte Route wird angezeigt, in den beiden Textffeldern (Start und Stop) stehen die bisher vorhandenen StopLocations, diese können ganz einfach durch Klick bearbeitet und verändert werden. Beim Klick auf Speichern wird, falls die StopLocations sich von den alten unterscheiden, dem BusSetting die neue Route hinzugefügt und die alte gelöscht sofern sie keinem anderen BusSetting zugeordnet ist. Cancel oder Speichern von unveränderter Strat und StopLocation füht zurück zum **DetailView**
+Die bekannte `BusRoute` wird angezeigt, in den beiden Textffeldern (Start und Stop) stehen die bisher vorhandenen `StopLocations`, diese können ganz einfach durch Klick bearbeitet und verändert werden. Beim Klick auf Speichern wird, falls die `StopLocations` sich von den alten unterscheiden, dem `BusSetting` die neue Route hinzugefügt und die alte gelöscht sofern sie keinem anderen `BusSetting` zugeordnet ist. Cancel oder Speichern von unveränderter Start- und Ziel-`StopLocation` füht zurück zum **DetailView**.
 
 B
 Zunächst sind die beiden Textfelder leer. Cancel löscht die neuangelegte BusRoute des BusSettings wieder. Speichern zeigt, falls eins oder beide Felder noch keinen Validen entrag haben, eine Meldung, ob die Route gelöscht oder fertig bearbeitet werden soll. Wenn beides valide Werte sind, wird die neue BusRoute angelegt. Dabei werden, falls die StopLocations bereits in der DB vorhanden sind, die vorhandenen StopLocations der BusRoute zugeordenet und **keine neuen mit den selben werten angelegt!**
