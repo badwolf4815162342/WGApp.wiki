@@ -15,7 +15,7 @@ Der Table View soll Busprofilelemente mit Titel und Usericon zeigen.
 [[/images/mockups/Busprofil.png|ALT TEXT]]
 
 ## Logik:
-Hier können `BusSettings` hinzugefügt und gelöscht werden. Es kann auch garkein BusProfil vorhanden sein. Wird eines gelöscht, werden **NICHT** automatisch alle `BusRouten` und `StopLocations` die diesem zugeordnet sind gelöscht (Siehe Löschregeln)
+Hier können `BusSettings` hinzugefügt und gelöscht werden. Es kann auch garkein BusProfil vorhanden sein. Wird eines gelöscht, werden **NICHT** automatisch alle `BusRouten` und `StopLocations` die diesem zugeordnet sind gelöscht (Siehe Löschregeln). **Leere `BusSettings` können existieren** Im Homescreen wird eine dementsprechende Meldung angezeigt.
 
 ## Fragen:
 
@@ -29,7 +29,17 @@ Der DetailView ist zum Bearbeiten der Busprofile und Strecken hinzufügen.
 [[/images/mockups/Busprofil_New.png|ALT TEXT]]
 
 ## Logik:
-Zugehöriger user und Titel können immer direkt bearbeitet werden. Mit dem Klick auf 'Speichern' wird diese Änderung gespeichert. Außerdem können bis zu 4 (?) Routen hinzugefügt und gelöscht werden. Hierfür sollen Buttons existieren. Außerdem können vorhandene Routen bearbeitet werden, indem man auf sie tippt.
+Zugehöriger user und Titel können immer direkt bearbeitet werden. Mit dem Klick auf 'Speichern' wird diese Änderung gespeichert. Außerdem können bis zu 4 (?) Routen hinzugefügt und gelöscht werden. Hierfür sollen Buttons existieren. Außerdem können vorhandene Routen bearbeitet werden, indem man auf sie tippt. **Es können keine `BusRoutes` ohne mindestens eine `StopLocation` existieren.
+
+
+## Fragen:
+
+* ~~Können beliebig viele Strecken angefügt werden? Wie ist die Meldung wenn voll? Scrollbar?~~ -> **4**
+* Wie wählt man den User/ das Icon aus?
+* ~~Bearbeiten Button drücken? Wo? Überhaupt?~~ (Siehe Logik)
+* * ~~Erstmal ja ([#15](https://github.com/badwolf4815162342/WGApp/issues/15)) , später vllt ohne ...~~
+* ~~Speichern Button? Wo? Überhaupt? Wenn nicht, was muss vorhanden sein, damit das Busprofil in der DB angelegt wird? User darüber informieren?~~
+
 
 # DetailRouteEditView
 
@@ -42,16 +52,6 @@ Die bekannte `BusRoute` wird angezeigt, in den beiden Textffeldern (Start und St
 
 B
 Zunächst sind die beiden Textfelder leer. Cancel löscht die neuangelegte BusRoute des BusSettings wieder. Speichern zeigt, falls eins oder beide Felder noch keinen Validen entrag haben, eine Meldung, ob die Route gelöscht oder fertig bearbeitet werden soll. Wenn beides valide Werte sind, wird die neue BusRoute angelegt. Dabei werden, falls die StopLocations bereits in der DB vorhanden sind, die vorhandenen StopLocations der BusRoute zugeordenet und **keine neuen mit den selben werten angelegt!**
-
-## Fragen:
-
-* Können beliebig viele Strecken angefügt werden? Wie ist die Meldung wenn voll? Scrollbar?
-* Wie wählt man den User/ das Icon aus?
-* Bearbeiten Button drücken? Wo? Überhaupt?
-* * Erstmal ja ([#15](https://github.com/badwolf4815162342/WGApp/issues/15)) , später vllt ohne ...
-* Speichern Button? Wo? Überhaupt? Wenn nicht, was muss vorhanden sein, damit das Busprofil in der DB angelegt wird? User darüber informieren?
-
-## Models:
 
 ## Netzwerk Requests:
 
