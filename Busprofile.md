@@ -20,7 +20,7 @@ Hier können `BusSettings` hinzugefügt und gelöscht werden. Es kann auch garke
 ## Fragen:
 
 * Wo soll der '+' Button sein, wenn die Tabelle gescrollt werden muss?
-* Wie oder soll überhaupt über den Masterview ein Busprofil gelöscht werden können?
+* ~~Wie oder soll überhaupt über den Masterview ein Busprofil gelöscht werden können?~~
 
 # DetailView
 
