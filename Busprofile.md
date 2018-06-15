@@ -5,7 +5,7 @@ This page explains how 'Busprofile' works and how it should be displayed on the 
 ## Löschregeln:
 
 * `BusSetting`einfach löschbar  (DB internes Wort für Busprofil)
-* zugehörige `BusRoute` wird nur gelöscht, falls sie keinem `BusSetting` mehr gehört
+* zugehörige `BusRoute` wird immer gelöscht!! Es können BusRouten mit gleichen Werten existieren
 * zugehörige `StopLocations` werden nur gelöscht, wenn sie keinem gehören (Sicher ?, um neue Routen anzulegen werden, bevor eine Netzwerkanfrage gestellt wird vorhandene StopLocations angezeigt, dass sind natürlich dann nicht alle bisher genutzten, sondern nur die, die aktuell noch genutzt werden) 
 
 # Master/TableView
