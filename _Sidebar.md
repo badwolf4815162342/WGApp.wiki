@@ -3,4 +3,5 @@
 * [[Einkaufsliste|Einkaufsliste]]
 * [[Busprofile|Busprofile]]
 * [[Geldmanagement|Geldmanagement]]
+* [[Konfiguration|Konfiguration]]
 * ...
